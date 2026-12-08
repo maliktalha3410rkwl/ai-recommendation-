@@ -821,6 +821,7 @@ function sendError(res, error, fallbackMessage, requestId = null) {
 
 export function createApp(deps = {}) {
   const app = express();
+  app.set('trust proxy', 1);
   const getDb = deps.getDb || defaultGetDb;
   const requireAuth = createRequireAuth(getDb);
   const recommendCache = new Map();
